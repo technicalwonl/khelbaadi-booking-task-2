@@ -27,9 +27,11 @@ export function parseSlotId(slotId) {
 export function openHours(pitch, date) {
   if (!isValidDate(date)) return [];
   const { venue } = pitch;
-  if (venue.closedDays.includes(weekdayOf(date))) return [];
+  const day = weekdayOf(date);
+  if (venue.closedDays.includes(day)) return [];
+  const closes = venue.lateClose?.days.includes(day) ? venue.lateClose.closes : venue.closes;
   const open = Number(venue.opens.slice(0, 2));
-  const close = Number(venue.closes.slice(0, 2));
+  const close = Number(closes.slice(0, 2));
   const hours = [];
   for (let h = open; h < close; h++) hours.push(h);
   return hours;
