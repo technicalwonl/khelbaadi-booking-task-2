@@ -18,7 +18,7 @@ async function loadSpecialDates() {
 export async function priceFor(pitch, date, hour) {
   const table = BASE_PAISE[pitch.sport];
   let price = table.offPeak;
-  if (hour > 17) price = table.peak;
+  if (hour >= 17) price = table.peak;
   if (hour >= 23) price = table.late;
 
   const special = await loadSpecialDates();
