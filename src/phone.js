@@ -4,6 +4,9 @@
 /** Returns the 10-digit mobile number, or null if the text is not a valid Indian mobile number. */
 export function normalisePhone(raw) {
   if (typeof raw !== 'string') return null;
-  const s = raw.replace(/ /g, '');
+  let s = raw.replace(/[\s-]/g, '');
+  if (s.startsWith('+91')) s = s.slice(3);
+  else if (/^91\d{10}$/.test(s)) s = s.slice(2);
+  else if (/^0\d{10}$/.test(s)) s = s.slice(1);
   return /^[6-9]\d{9}$/.test(s) ? s : null;
 }
